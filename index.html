@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Soal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+  <!-- 🟢 START SCREEN -->
+  <div id="start-screen" class="start-screen">
+    <div class="start-card">
+      <h1>Latihan Soal ITI</h1>
+      <p>di web ini terdapat soal biner,hex, operasinya dan sejenisnya. Semua angka disini maximal 8 byte. web ini hanya
+        memfasilitasi soal yang berbasis angka selain dari itu belajar sendiri dari ppt yang ada </p>
+
+      <label for="timer-select">⏱ Waktu per soal:</label>
+      <select id="timer-select">
+        <option value="10">10 detik</option>
+        <option value="15" selected>15 detik (4 soal permenit)</option>
+        <option value="20">20 detik</option>
+        <option value="30">30 detik</option>
+        <option value="60">1 menit</option>
+      </select>
+      <label for="question-count-select">Jumlah Soal:</label>
+      <select id="question-count-select">
+        <option value="50">50 Soal</option>
+        <option value="150">150 Soal</option>
+        <option value="300" selected>300 Soal</option>
+      </select>
+
+      <div class="start-button-wrapper">
+        <button id="start-button" class="start-button">Mulai</button>
+        <button id="view-all-button" class="start-button" disabled style="margin-top:10px;">📖 Lihat Semua Soal</button>
+      </div>
+
+      <div class="watermark">
+        <p>ada Saran / Feedback?</p>
+        <p>hubungi instagram dibawah ya</p>
+        <div class="watermark-socials">
+          <a href="https://github.com/amieow" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://instagram.com/amieow_i" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === HALAMAN DAFTAR SOAL === -->
+  <div id="question-list-screen" class="hidden">
+    <div class="question-list-card">
+      <h2>📚 Daftar Semua Soal</h2>
+      <div id="question-list-container"></div>
+      <button id="back-to-start" class="back-button">⬅️ Kembali</button>
+    </div>
+  </div>
+
+  <!-- 🔵 QUIZ SCREEN -->
+  <div id="quiz-screen" class="quiz-wrapper hidden">
+    <div class="quiz-card">
+      <header class="quiz-header">
+        <div class="scoreboard">
+          <div class="score-item">✅ <span>Benar:</span> <strong id="correct-score">0</strong></div>
+          <div class="score-item">❌ <span>Salah:</span> <strong id="incorrect-score">0</strong></div>
+          <div class="timer">⏱ <span id="timer">60</span> detik</div>
+        </div>
+        <div class="progress">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </header>
+
+      <div class="quiz-body">
+        <main class="quiz-content">
+          <h2 id="question" class="question">Memuat soal...</h2>
+          <div id="options-container" class="options-container"></div>
+        </main>
+
+        <aside id="feedback-container" class="feedback"></aside>
+      </div>
+
+      <button id="next-button" class="next-button" style="display:none;">Lanjutkan ➜</button>
+      <p id="quiz-id">#ID123</p>
+
+    </div>
+  </div>
+
+  <!-- Modal Penjelasan -->
+  <div id="explanation-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn">✕</button>
+      <h2 class="modal-title">💡 Penjelasan</h2>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <script src="utility.js"></script>
+  <script src="scripts.js"></script>
+</body>
+
+</html>
