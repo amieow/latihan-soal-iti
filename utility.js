@@ -176,6 +176,7 @@ function generateQuestion(type) {
     const letter = String.fromCharCode(65 + index);
     formattedOptions[letter] = opt;
   });
+
   return {
     question: question,
     options: formattedOptions,
